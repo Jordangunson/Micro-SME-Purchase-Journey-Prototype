@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simply Health Plan – Corporate Quote & Purchase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sh-teal:        #00857C;
+      --sh-teal-dark:   #006860;
+      --sh-teal-light:  #E6F4F3;
+      --sh-coral:       #E8522A;
+      --sh-navy:        #1A2B4A;
+      --sh-grey-dark:   #4A4A4A;
+      --sh-grey-mid:    #767676;
+      --sh-grey-light:  #F5F5F5;
+      --sh-white:       #FFFFFF;
+      --sh-border:      #D9D9D9;
+
+      /* Neutral overrides for demo */
+      --neutral-primary:   #3A3A3A;
+      --neutral-primary-hover: #222222;
+      --neutral-light:     #F0F0F0;
+      --neutral-accent:    #555555;
+      --neutral-border:    #C8C8C8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--sh-grey-dark);
+      background: var(--sh-grey-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      background: white;
+      border-bottom: 1.5px solid var(--sh-border);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--neutral-primary);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--neutral-accent); }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: var(--sh-grey-mid); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--neutral-primary); }
+    .nav-cta {
+      background: var(--neutral-primary);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 9px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ─── MAIN WRAPPER ─── */
+    main {
+      flex: 1;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .progress-bar::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: var(--neutral-border);
+      z-index: 0;
+    }
+    .progress-fill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      height: 2px;
+      background: var(--neutral-primary);
+      z-index: 1;
+      transition: width 0.4s ease;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+      flex: 1;
+    }
+    .step-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--neutral-border);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sh-grey-mid);
+      transition: all 0.3s;
+    }
+    .step-item.completed .step-circle {
+      background: var(--neutral-primary);
+      border-color: var(--neutral-primary);
+      color: white;
+    }
+    .step-item.active .step-circle {
+      border-color: var(--neutral-primary);
+      color: var(--neutral-primary);
+      font-weight: 700;
+    }
+    .step-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sh-grey-mid);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .step-item.active .step-label { color: var(--neutral-primary); }
+    .step-item.completed .step-label { color: var(--neutral-primary); }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: white;
+      border: 1.5px solid var(--sh-border);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    h1 { font-size: 28px; font-weight: 800; color: var(--sh-navy); margin-bottom: 8px; }
+    h2 { font-size: 20px; font-weight: 700; color: var(--sh-navy); margin-bottom: 16px; }
+    h3 { font-size: 17px; font-weight: 700; color: var(--sh-navy); margin-bottom: 12px; }
+    .subtitle { color: var(--sh-grey-mid); font-size: 15px; margin-bottom: 28px; }
+
+    /* ─── FORM ELEMENTS ─── */
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; font-size: 14px; color: var(--sh-navy); margin-bottom: 6px; }
+    .hint { font-size: 13px; color: var(--sh-grey-mid); margin-bottom: 6px; }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      border: 1.5px solid var(--neutral-border);
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 16px;
+      font-family: 'Nunito Sans', sans-serif;
+      color: var(--sh-grey-dark);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
+      border-color: var(--neutral-primary);
+    }
+    .form-row { display: flex; gap: 16px; }
+    .form-row .form-group { flex: 1; }
+
+    /* ─── BUTTONS ─── */
+    .btn-primary {
+      background: var(--neutral-primary);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Nunito Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--neutral-primary-hover); }
+
+    .btn-secondary {
+      background: white;
+      color: var(--neutral-primary);
+      border: 2px solid var(--neutral-primary);
+      border-radius: 4px;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Nunito Sans', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: var(--neutral-light); }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--neutral-accent);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: 'Nunito Sans', sans-serif;
+      padding: 0;
+    }
+    .btn-link:hover { color: var(--neutral-primary); }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .btn-row .right { margin-left: auto; }
+
+    /* ─── QUOTE SUMMARY PANEL ─── */
+    .quote-panel {
+      background: var(--neutral-light);
+      border: 1.5px solid var(--neutral-border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .quote-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .quote-panel-title { font-weight: 700; font-size: 16px; color: var(--sh-navy); }
+    .quote-ref { font-size: 12px; color: var(--sh-grey-mid); }
+    .quote-detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--neutral-border);
+      font-size: 14px;
+    }
+    .quote-detail-row:last-child { border-bottom: none; }
+    .quote-detail-row .label { color: var(--sh-grey-mid); }
+    .quote-detail-row .value { font-weight: 600; color: var(--sh-navy); }
+    .price-large {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--neutral-primary);
+      margin: 4px 0;
+    }
+    .price-sub { font-size: 13px; color: var(--sh-grey-mid); }
+
+    /* ─── LEVEL SELECTOR ─── */
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .level-card {
+      border: 2px solid var(--neutral-border);
+      border-radius: 8px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+    }
+    .level-card:hover { border-color: var(--neutral-accent); }
+    .level-card.selected {
+      border-color: var(--neutral-primary);
+      background: var(--neutral-light);
+    }
+    .level-num { font-size: 22px; font-weight: 800; color: var(--neutral-primary); }
+    .level-label { font-size: 12px; color: var(--sh-grey-mid); font-weight: 600; margin-top: 2px; }
+    .level-price { font-size: 14px; font-weight: 700; color: var(--sh-navy); margin-top: 6px; }
+    .level-pppm { font-size: 11px; color: var(--sh-grey-mid); }
+
+    /* ─── COVER TABLE ─── */
+    .cover-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .cover-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--sh-grey-mid);
+      border-bottom: 2px solid var(--neutral-border);
+    }
+    .cover-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--neutral-border);
+      color: var(--sh-grey-dark);
+    }
+    .cover-table tr:last-child td { border-bottom: none; }
+    .cover-table td:last-child { font-weight: 600; text-align: right; }
+    .checkmark { color: var(--neutral-primary); font-size: 16px; }
+
+    /* ─── DD SECURE BOX ─── */
+    .secure-banner {
+      background: var(--neutral-light);
+      border: 1.5px solid var(--neutral-border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: var(--sh-grey-mid);
+    }
+    .secure-icon { font-size: 20px; }
+
+    .dd-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .dd-badge {
+      background: var(--sh-navy);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 3px;
+      letter-spacing: 0.5px;
+    }
+    .dd-text { font-size: 13px; color: var(--sh-grey-mid); }
+
+    /* ─── REVIEW SUMMARY ─── */
+    .review-section { margin-bottom: 20px; }
+    .review-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .review-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--neutral-border);
+    }
+    .review-row:last-child { border-bottom: none; }
+    .review-row .r-label { color: var(--sh-grey-mid); }
+    .review-row .r-value { font-weight: 600; color: var(--sh-navy); }
+
+    /* ─── CONFIRMATION ─── */
+    .confirm-hero {
+      text-align: center;
+      padding: 40px 20px 32px;
+    }
+    .confirm-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--neutral-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 32px;
+    }
+    .confirm-hero h1 { font-size: 26px; margin-bottom: 10px; }
+    .confirm-hero p { color: var(--sh-grey-mid); max-width: 480px; margin: 0 auto; }
+
+    .next-steps { list-style: none; padding: 0; }
+    .next-steps li {
+      display: flex;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--neutral-border);
+      align-items: flex-start;
+      font-size: 14px;
+    }
+    .next-steps li:last-child { border-bottom: none; }
+    .step-num-badge {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--neutral-primary);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ns-content strong { display: block; font-weight: 700; color: var(--sh-navy); margin-bottom: 2px; }
+
+    /* ─── DIVIDER ─── */
+    .divider { border: none; border-top: 1.5px solid var(--neutral-border); margin: 24px 0; }
+
+    /* ─── TRUST STRIP ─── */
+    .trust-strip {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--sh-grey-mid);
+    }
+    .trust-item span.icon { font-size: 18px; }
+
+    /* ─── TOOLTIP BADGE ─── */
+    .tag {
+      display: inline-block;
+      background: var(--neutral-light);
+      border: 1px solid var(--neutral-border);
+      color: var(--neutral-accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: white;
+      border-top: 1.5px solid var(--sh-border);
+      padding: 28px 32px;
+      font-size: 13px;
+      color: var(--sh-grey-mid);
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+    .footer-links a { color: var(--sh-grey-mid); text-decoration: none; }
+    .footer-links a:hover { color: var(--neutral-primary); text-decoration: underline; }
+    .footer-reg { line-height: 1.7; }
+
+    /* ─── SCREEN UTILITY ─── */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ─── PROTOTYPE BANNER ─── */
+    .proto-banner {
+      background: var(--sh-navy);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      padding: 7px;
+      letter-spacing: 0.3px;
+    }
+
+    .error-msg { color: #C0392B; font-size: 13px; margin-top: 4px; display: none; }
+
+    @media (max-width: 600px) {
+      main { padding: 24px 16px 48px; }
+      .form-row { flex-direction: column; }
+      .level-grid { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 22px; }
+    }
+  </style>
+<script>
+  (function() {
+    const correct = "SH2026";
+    const entered = sessionStorage.getItem("sh_prototype_auth");
+    if (entered !== correct) {
+      const guess = prompt("Please enter the password to view this prototype:");
+      if (guess !== correct) {
+        document.documentElement.innerHTML = "<div style='font-family:sans-serif;text-align:center;padding:80px;'><h2>Incorrect password.</h2><p>Please contact Jordan Gunson for access.</p></div>";
+        sessionStorage.removeItem("sh_prototype_auth");
+        return;
+      }
+      sessionStorage.setItem("sh_prototype_auth", correct);
+    }
+  })();
+</script>
+</head>
+<body>
+
+<div class="proto-banner">⚙ PROTOTYPE — For internal demo purposes only. Not a live product.</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">simply<span>health</span></div>
+  <div class="nav-links">
+    <a href="#">My account</a>
+    <a href="#">Find a dentist</a>
+    <a href="#">Claims</a>
+    <a href="#">Log in</a>
+    <button class="nav-cta">Get a quote</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SCREEN 0: COMPANY DETAILS                    -->
+<!-- ════════════════════════════════════════════ -->
+<div id="screen-company" class="screen active">
+<main>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: 0%"></div>
+    <div class="step-item active">
+      <div class="step-circle">1</div>
+      <div class="step-label">Your details</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">2</div>
+      <div class="step-label">Your quote</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">3</div>
+      <div class="step-label">Direct Debit</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">4</div>
+      <div class="step-label">Review</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">5</div>
+      <div class="step-label">Confirmation</div>
+    </div>
+  </div>
+
+  <h1>Get a quote for Simply Health Plan</h1>
+  <p class="subtitle">Tell us about your business and we&#39;ll build your personalised quote instantly. Takes less than 2 minutes.</p>
+
+  <div class="card">
+    <h2>About your company</h2>
+
+    <div class="form-group">
+      <label for="co-name">Company name</label>
+      <input type="text" id="co-name" placeholder="e.g. Thornfield Solutions Ltd">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="co-employees">Number of employees</label>
+        <div class="hint">We cover schemes of 3&#8211;9 lives</div>
+        <select id="co-employees">
+          <option value="">Select</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="co-industry">Industry</label>
+        <div class="hint" style="visibility:hidden">placeholder</div>
+        <select id="co-industry">
+          <option value="">Select industry</option>
+          <option>Accountancy &amp; Finance</option>
+          <option>Construction &amp; Property</option>
+          <option>Education</option>
+          <option>Healthcare &amp; Life Sciences</option>
+          <option>Hospitality &amp; Leisure</option>
+          <option>Legal Services</option>
+          <option>Manufacturing</option>
+          <option>Professional Services</option>
+          <option>Retail &amp; Wholesale</option>
+          <option>Technology &amp; IT</option>
+          <option>Transport &amp; Logistics</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Your contact details</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="co-firstname">First name</label>
+        <input type="text" id="co-firstname" placeholder="Sarah">
+      </div>
+      <div class="form-group">
+        <label for="co-lastname">Last name</label>
+        <input type="text" id="co-lastname" placeholder="Jones">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="co-jobtitle">Job title</label>
+      <input type="text" id="co-jobtitle" placeholder="e.g. Office Manager, HR Director">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="co-email">Work email address</label>
+        <input type="text" id="co-email" placeholder="sarah.jones@company.co.uk">
+      </div>
+      <div class="form-group">
+        <label for="co-phone">Contact number</label>
+        <input type="text" id="co-phone" placeholder="e.g. 07700 900123">
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:13px; color:var(--sh-grey-mid); margin-bottom:24px;">By continuing you agree to our <a href="#" style="color:var(--neutral-accent)">Privacy Policy</a>. We&#39;ll use your details to generate your quote and may contact you about your enquiry.</p>
+
+  <div class="btn-row">
+    <div></div>
+    <button class="btn-primary" onclick="submitCompanyDetails()">Get my quote &#8594;</button>
+  </div>
+
+</main>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SCREEN 1: QUOTE REVIEW                       -->
+<!-- ════════════════════════════════════════════ -->
+<div id="screen-quote" class="screen">
+<main>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: 20%"></div>
+    <div class="step-item completed">
+      <div class="step-circle">&#10003;</div>
+      <div class="step-label">Your details</div>
+    </div>
+    <div class="step-item active">
+      <div class="step-circle">2</div>
+      <div class="step-label">Your quote</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">3</div>
+      <div class="step-label">Direct Debit</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">4</div>
+      <div class="step-label">Review</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">5</div>
+      <div class="step-label">Confirmation</div>
+    </div>
+  </div>
+
+  <h1>Your Simply Health Plan quote</h1>
+  <p class="subtitle">Review your quote below. You can adjust your level of cover before proceeding.</p>
+
+  <div class="trust-strip">
+    <div class="trust-item"><span class="icon">🔒</span> Secure purchase</div>
+    <div class="trust-item"><span class="icon">✅</span> FCA regulated</div>
+    <div class="trust-item"><span class="icon">⭐</span> 9/10 customers recommend us</div>
+  </div>
+
+  <!-- Level selector -->
+  <div class="card">
+    <h2>Adjust your level of cover</h2>
+    <p style="font-size:14px; color:var(--sh-grey-mid); margin-bottom:18px;">Higher levels provide greater benefit limits. Price shown is total monthly cost for <span id="level-lives-label">6</span> lives.</p>
+    <div class="level-grid">
+      <div class="level-card" onclick="selectLevel(1, 10.80, 64.80, this)">
+        <div class="level-num">1</div>
+        <div class="level-label">Essential</div>
+        <div class="level-price">£64.80/mo</div>
+        <div class="level-pppm">£10.80 pp/pm</div>
+      </div>
+      <div class="level-card" onclick="selectLevel(2, 14.70, 88.20, this)">
+        <div class="level-num">2</div>
+        <div class="level-label">Standard</div>
+        <div class="level-price">£88.20/mo</div>
+        <div class="level-pppm">£14.70 pp/pm</div>
+      </div>
+      <div class="level-card selected" id="level-3" onclick="selectLevel(3, 18.60, 111.60, this)">
+        <div class="level-num">3</div>
+        <div class="level-label">Plus</div>
+        <div class="level-price">£111.60/mo</div>
+        <div class="level-pppm">£18.60 pp/pm</div>
+      </div>
+      <div class="level-card" onclick="selectLevel(4, 23.40, 140.40, this)">
+        <div class="level-num">4</div>
+        <div class="level-label">Enhanced</div>
+        <div class="level-price">£140.40/mo</div>
+        <div class="level-pppm">£23.40 pp/pm</div>
+      </div>
+      <div class="level-card" onclick="selectLevel(5, 29.50, 177.00, this)">
+        <div class="level-num">5</div>
+        <div class="level-label">Premium</div>
+        <div class="level-price">£177.00/mo</div>
+        <div class="level-pppm">£29.50 pp/pm</div>
+      </div>
+      <div class="level-card" onclick="selectLevel(6, 36.20, 217.20, this)">
+        <div class="level-num">6</div>
+        <div class="level-label">Comprehensive</div>
+        <div class="level-price">£217.20/mo</div>
+        <div class="level-pppm">£36.20 pp/pm</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote summary -->
+  <div class="quote-panel">
+    <div class="quote-panel-header">
+      <div>
+        <div class="quote-panel-title">Simply Health Plan</div>
+        <div class="quote-ref">Quote ref: SHP-2026-00847 · Valid for 30 days</div>
+      </div>
+    </div>
+    <div class="quote-detail-row">
+      <span class="label">Company</span>
+      <span class="value" id="quote-company-name">Thornfield Solutions Ltd</span>
+    </div>
+    <div class="quote-detail-row">
+      <span class="label">Number of lives</span>
+      <span class="value" id="quote-lives">6 employees</span>
+    </div>
+    <div class="quote-detail-row">
+      <span class="label">Level of cover</span>
+      <span class="value" id="selected-level-label">Level 3 <span class="tag">Selected</span></span>
+    </div>
+    <div class="quote-detail-row">
+      <span class="label">Cost per person, per month</span>
+      <span class="value" id="selected-pppm">£18.60</span>
+    </div>
+    <div class="quote-detail-row" style="padding-top:16px; margin-top: 4px;">
+      <span class="label" style="font-weight:700; font-size:16px; color: var(--sh-navy);">Monthly total</span>
+      <div style="text-align:right;">
+        <div class="price-large" id="total-price">£111.60</div>
+        <div class="price-sub">per month, paid by Direct Debit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What's included -->
+  <div class="card">
+    <h2>What's included</h2>
+    <table class="cover-table">
+      <thead>
+        <tr>
+          <th>Benefit</th>
+          <th>Included</th>
+          <th style="text-align:right">Annual limit (per person)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Dental treatment</td><td><span class="checkmark">✓</span></td><td id="b-dental">£XXX</td></tr>
+        <tr><td>Optical care (glasses, lenses, eye tests)</td><td><span class="checkmark">✓</span></td><td id="b-optical">£XXX</td></tr>
+        <tr><td>Physiotherapy and osteopathy</td><td><span class="checkmark">✓</span></td><td id="b-physio">£XXX</td></tr>
+        <tr><td>Health screening</td><td><span class="checkmark">✓</span></td><td id="b-screening">£XXX</td></tr>
+        <tr><td>Mental health support</td><td><span class="checkmark">✓</span></td><td id="b-mental">£XXX</td></tr>
+        <tr><td>Specialist consultations</td><td><span class="checkmark">✓</span></td><td id="b-specialist">£XXX</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px; color:var(--sh-grey-mid); margin-top:12px;">Benefit limits vary by level of cover. See full policy wording for terms and conditions.</p>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="goTo('screen-company')">&larr; Previous step</button>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <button class="btn-link" onclick="downloadQuote()">⬇ Download quote PDF</button>
+      <button class="btn-primary" onclick="goTo('screen-dd')">Continue to Direct Debit &rarr;</button>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SCREEN 2: DIRECT DEBIT                       -->
+<!-- ════════════════════════════════════════════ -->
+<div id="screen-dd" class="screen">
+<main>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: 33%"></div>
+    <div class="step-item completed">
+      <div class="step-circle">✓</div>
+      <div class="step-label">Your quote</div>
+    </div>
+    <div class="step-item active">
+      <div class="step-circle">2</div>
+      <div class="step-label">Direct Debit</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">3</div>
+      <div class="step-label">Review</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">4</div>
+      <div class="step-label">Confirmation</div>
+    </div>
+  </div>
+
+  <h1>Set up your Direct Debit</h1>
+  <p class="subtitle">Your plan will be paid monthly by Direct Debit. Please enter your business bank account details below.</p>
+
+  <div class="secure-banner">
+    <span class="secure-icon">🔒</span>
+    <span>Your bank details are encrypted and processed securely. We do not store your full account number.</span>
+  </div>
+
+  <div class="card">
+    <div class="dd-logo">
+      <div class="dd-badge">DIRECT DEBIT</div>
+      <div class="dd-text">Protected by the Direct Debit Guarantee</div>
+    </div>
+
+    <div class="form-group">
+      <label for="dd-name">Name of account holder</label>
+      <div class="hint">This should be the name on the business bank account</div>
+      <input type="text" id="dd-name" placeholder="e.g. Thornfield Solutions Ltd">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="dd-sort">Sort code</label>
+        <input type="text" id="dd-sort" placeholder="00-00-00" maxlength="8">
+      </div>
+      <div class="form-group">
+        <label for="dd-acc">Account number</label>
+        <input type="text" id="dd-acc" placeholder="12345678" maxlength="8">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="dd-date">Preferred collection date</label>
+      <div class="hint">Choose the day of the month you'd like payments collected</div>
+      <select id="dd-date">
+        <option value="">Select a date</option>
+        <option>1st of each month</option>
+        <option>5th of each month</option>
+        <option>10th of each month</option>
+        <option>15th of each month</option>
+        <option>20th of each month</option>
+        <option>25th of each month</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Quote reminder -->
+  <div class="quote-panel" style="margin-bottom:0">
+    <div class="quote-detail-row">
+      <span class="label">Plan</span>
+      <span class="value">Simply Health Plan — Level <span id="dd-level-reminder">3</span></span>
+    </div>
+    <div class="quote-detail-row">
+      <span class="label">Lives</span>
+      <span class="value">6 employees</span>
+    </div>
+    <div class="quote-detail-row">
+      <span class="label">First collection</span>
+      <span class="value">On or shortly after scheme start date</span>
+    </div>
+    <div class="quote-detail-row">
+      <span class="label" style="font-weight:700; font-size:15px; color:var(--sh-navy)">Monthly amount</span>
+      <span class="value" style="font-size:20px; font-weight:800; color:var(--neutral-primary)" id="dd-total-reminder">£111.60</span>
+    </div>
+  </div>
+
+  <p style="font-size:12px; color:var(--sh-grey-mid); margin-top:14px;">By continuing, you authorise Simplyhealth to collect payments by Direct Debit in accordance with the Direct Debit Guarantee. You will receive advance notice of each payment before collection.</p>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="goTo('screen-quote')">&larr; Previous step</button>
+    <button class="btn-primary" onclick="goTo('screen-review')">Review your details &rarr;</button>
+  </div>
+
+</main>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SCREEN 3: REVIEW & CONFIRM                   -->
+<!-- ════════════════════════════════════════════ -->
+<div id="screen-review" class="screen">
+<main>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: 66%"></div>
+    <div class="step-item completed">
+      <div class="step-circle">✓</div>
+      <div class="step-label">Your quote</div>
+    </div>
+    <div class="step-item completed">
+      <div class="step-circle">✓</div>
+      <div class="step-label">Direct Debit</div>
+    </div>
+    <div class="step-item active">
+      <div class="step-circle">3</div>
+      <div class="step-label">Review</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">4</div>
+      <div class="step-label">Confirmation</div>
+    </div>
+  </div>
+
+  <h1>Review your details</h1>
+  <p class="subtitle">Please check everything looks correct before you confirm your purchase.</p>
+
+  <!-- Plan details -->
+  <div class="card">
+    <div class="review-section-header">
+      <h3>Plan details</h3>
+      <button class="btn-link" onclick="goTo('screen-quote')">Change</button>
+    </div>
+    <div class="review-row">
+      <span class="r-label">Product</span>
+      <span class="r-value">Simply Health Plan</span>
+    </div>
+    <div class="review-row">
+      <span class="r-label">Level of cover</span>
+      <span class="r-value">Level <span id="review-level">3</span> (Plus)</span>
+    </div>
+    <div class="review-row">
+      <span class="r-label">Number of lives</span>
+      <span class="r-value" id="review-lives">6 employees</span>
+    </div>
+    <div class="review-row">
+      <span class="r-label">Cover start date</span>
+      <span class="r-value">1 June 2026</span>
+    </div>
+    <div class="review-row">
+      <span class="r-label">Company</span>
+      <span class="r-value" id="review-company-name">Thornfield Solutions Ltd</span>
+    </div>
+    <div class="review-row">
+      <span class="r-label">Contact email</span>
+      <span class="r-value" id="review-contact-email">sarah.jones@thornfield.co.uk</span>
+    </div>
+  </div>
+
+  <!-- Payment details -->
+  <div class="card">
+    <div class="review-section-header">
+      <h3>Direct Debit details</h3>
+      <button class="btn-link" onclick="goTo('screen-dd')">Change</button>
+    </div>
+    <div class="review-row">
+      <span class="r-label">Account name</span>
+      <span class="r-value">Thornfield Solutions Ltd</span>
+    </div>
+    <div class="review-row">
+      <span class="r-label">Sort code</span>
+      <span class="r-value">20-00-00</span>
+    </div>
+    <div class="review-row">
+      <span class="r-label">Account number</span>
+      <span class="r-value">••••1234</span>
+    </div>
+    <div class="review-row">
+      <span class="r-label">Collection date</span>
+      <span class="r-value">1st of each month</span>
+    </div>
+  </div>
+
+  <!-- Cost summary -->
+  <div class="card" style="background: var(--neutral-light);">
+    <div class="review-row" style="font-size:15px;">
+      <span class="r-label">Cost per person, per month</span>
+      <span class="r-value" id="review-pppm">£18.60</span>
+    </div>
+    <div class="review-row" style="font-size:15px;">
+      <span class="r-label">Number of lives</span>
+      <span class="r-value">× 6</span>
+    </div>
+    <hr class="divider" style="margin: 12px 0;">
+    <div class="review-row" style="padding-top:4px;">
+      <span style="font-weight:800; font-size:17px; color:var(--sh-navy)">Monthly total</span>
+      <span style="font-size:26px; font-weight:800; color:var(--neutral-primary)" id="review-total">£111.60</span>
+    </div>
+    <div style="text-align:right; font-size:12px; color:var(--sh-grey-mid); margin-top:4px;">collected by Direct Debit on the 1st of each month</div>
+  </div>
+
+  <div style="font-size:13px; color:var(--sh-grey-mid); margin-bottom: 24px; line-height:1.7;">
+    By clicking <strong>Confirm and purchase</strong> you agree to our <a href="#" style="color:var(--neutral-accent)">Terms and Conditions</a> and <a href="#" style="color:var(--neutral-accent)">Direct Debit mandate</a>. Your scheme will be set up and you will receive a confirmation email. You have the right to cancel within 14 days of your cover start date.
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="goTo('screen-dd')">&larr; Previous step</button>
+    <button class="btn-primary" onclick="goTo('screen-confirm')">Confirm and purchase ✓</button>
+  </div>
+
+</main>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SCREEN 4: CONFIRMATION                       -->
+<!-- ════════════════════════════════════════════ -->
+<div id="screen-confirm" class="screen">
+<main>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div class="progress-fill" style="width: 100%"></div>
+    <div class="step-item completed">
+      <div class="step-circle">✓</div>
+      <div class="step-label">Your quote</div>
+    </div>
+    <div class="step-item completed">
+      <div class="step-circle">✓</div>
+      <div class="step-label">Direct Debit</div>
+    </div>
+    <div class="step-item completed">
+      <div class="step-circle">✓</div>
+      <div class="step-label">Review</div>
+    </div>
+    <div class="step-item completed">
+      <div class="step-circle">✓</div>
+      <div class="step-label">Confirmation</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="confirm-hero">
+      <div class="confirm-icon">✓</div>
+      <h1>Purchase confirmed!</h1>
+      <p>Your Simply Health Plan scheme has been set up for <strong id="confirm-company-name">Thornfield Solutions Ltd</strong>. A confirmation has been sent to <strong id="confirm-email">sarah.jones@thornfield.co.uk</strong>.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Scheme summary -->
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+      <div>
+        <div style="font-size:12px; color:var(--sh-grey-mid); font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Scheme reference</div>
+        <div style="font-size:18px; font-weight:800; color:var(--sh-navy)">SH-CORP-20264821</div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--sh-grey-mid); font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Cover starts</div>
+        <div style="font-size:18px; font-weight:800; color:var(--sh-navy)">1 June 2026</div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--sh-grey-mid); font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">Monthly payment</div>
+        <div style="font-size:18px; font-weight:800; color:var(--neutral-primary)" id="confirm-total">£111.60</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <h2>What happens next</h2>
+    <ul class="next-steps">
+      <li>
+        <div class="step-num-badge">1</div>
+        <div class="ns-content">
+          <strong>Confirmation email sent</strong>
+          You'll receive full scheme details, your Direct Debit mandate, and policy documents at sarah.jones@thornfield.co.uk within the next few minutes.
+        </div>
+      </li>
+      <li>
+        <div class="step-num-badge">2</div>
+        <div class="ns-content">
+          <strong>Employee welcome packs</strong>
+          We'll send each of your 6 employees instructions on how to register for their online account and start using their benefits from 1 June 2026.
+        </div>
+      </li>
+      <li>
+        <div class="step-num-badge">3</div>
+        <div class="ns-content">
+          <strong>First Direct Debit collection</strong>
+          Your first payment of <strong id="confirm-total-2">£111.60</strong> will be collected on 1 June 2026. You'll receive advance notice before each collection.
+        </div>
+      </li>
+      <li>
+        <div class="step-num-badge">4</div>
+        <div class="ns-content">
+          <strong>Manage your scheme online</strong>
+          Add or remove employees, view your policy, and manage your account any time at simplyhealth.co.uk/business.
+        </div>
+      </li>
+      <li>
+        <div class="step-num-badge">5</div>
+        <div class="ns-content">
+          <strong>Your dedicated account manager will be in touch</strong>
+          A member of our corporate team will reach out within 2 business days to introduce themselves, answer any questions, and make sure your scheme is set up exactly as you need it.
+        </div>
+      </li>
+    </ul>
+
+    <hr class="divider">
+
+    <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
+      <button class="btn-primary" onclick="alert('This would download the confirmation PDF in the live journey.')">⬇ Download confirmation</button>
+      <button class="btn-secondary" onclick="alert('This would take the user to their scheme management area.')">Manage your scheme</button>
+    </div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn-secondary" onclick="goTo('screen-review')">&larr; Previous step</button>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:16px;">
+    <p style="font-size:13px; color:var(--sh-grey-mid)">Need help? Call us on <strong>0370 908 3310</strong> or visit our <a href="#" style="color:var(--neutral-accent)">help centre</a>.</p>
+  </div>
+
+</main>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-links">
+    <a href="#">About us</a>
+    <a href="#">Help & support</a>
+    <a href="#">Privacy policy</a>
+    <a href="#">Terms of use</a>
+    <a href="#">Accessibility</a>
+    <a href="#">Cookie policy</a>
+  </div>
+  <div class="footer-reg">
+    Simplyhealth is a trading name of Simplyhealth Access Limited, registered in England and Wales, No. 183035. Registered office: Hambleden House, Waterloo Court, Andover, SP10 1LQ. Simplyhealth Access Limited is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and Prudential Regulation Authority. Financial Services Register No. 202741.
+  </div>
+</footer>
+
+<script>
+  // ─── Screen routing ───
+  const allScreens = ['screen-company','screen-quote','screen-dd','screen-review','screen-confirm'];
+
+  function goTo(id) {
+    allScreens.forEach(s => {
+      document.getElementById(s).classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ─── Company details submission ───
+  function submitCompanyDetails() {
+    const name = document.getElementById('co-name').value.trim() || 'Your Company';
+    const lives = document.getElementById('co-employees').value || '6';
+    const email = document.getElementById('co-email').value.trim() || 'your.email@company.co.uk';
+    const firstname = document.getElementById('co-firstname').value.trim();
+    const lastname = document.getElementById('co-lastname').value.trim();
+
+    // Populate quote screen
+    document.getElementById('quote-company-name').textContent = name;
+    document.getElementById('quote-lives').textContent = lives + ' employee' + (lives === '1' ? '' : 's');
+    document.getElementById('level-lives-label').textContent = lives;
+
+    // Populate DD screen reminder
+    document.getElementById('dd-total-reminder').textContent = '£' + (parseInt(lives) * selectedPPPM).toFixed(2);
+
+    // Populate review screen
+    document.getElementById('review-company-name').textContent = name;
+    document.getElementById('review-contact-email').textContent = email;
+    document.getElementById('review-lives').textContent = lives + ' employees';
+
+    // Populate confirmation
+    document.getElementById('confirm-company-name').textContent = name;
+    document.getElementById('confirm-email').textContent = email;
+
+    // Recalculate total based on lives
+    const livesNum = parseInt(lives) || 6;
+    const newTotal = (livesNum * selectedPPPM).toFixed(2);
+    selectedTotal = parseFloat(newTotal);
+    document.getElementById('total-price').textContent = '£' + newTotal;
+    document.getElementById('dd-total-reminder').textContent = '£' + newTotal;
+    document.getElementById('review-total').textContent = '£' + newTotal;
+    document.getElementById('confirm-total').textContent = '£' + newTotal;
+    document.getElementById('confirm-total-2').textContent = '£' + newTotal;
+
+    goTo('screen-quote');
+  }
+
+  // ─── Level selection logic ───
+  let selectedLevel = 3;
+  let selectedPPPM = 18.60;
+  let selectedTotal = 111.60;
+  const lives = 6;
+
+  const levelNames = {1:'Essential',2:'Standard',3:'Plus',4:'Enhanced',5:'Premium',6:'Comprehensive'};
+
+  function selectLevel(level, pppm, total, el) {
+    // deselect all
+    document.querySelectorAll('.level-card').forEach(c => c.classList.remove('selected'));
+    // select clicked card (el passed from onclick, or find by level index on init)
+    if (el) {
+      el.classList.add('selected');
+    } else {
+      const cards = document.querySelectorAll('.level-card');
+      if (cards[level - 1]) cards[level - 1].classList.add('selected');
+    }
+
+    selectedLevel = level;
+    selectedPPPM = pppm;
+    selectedTotal = total;
+
+    // Update quote panel
+    document.getElementById('selected-level-label').innerHTML = `Level ${level} <span class="tag">Selected</span>`;
+    document.getElementById('selected-pppm').textContent = `£${pppm.toFixed(2)}`;
+    document.getElementById('total-price').textContent = `£${total.toFixed(2)}`;
+
+    // Update downstream screens
+    document.getElementById('dd-level-reminder').textContent = level;
+    document.getElementById('dd-total-reminder').textContent = `£${total.toFixed(2)}`;
+    document.getElementById('review-level').textContent = level;
+    document.getElementById('review-pppm').textContent = `£${pppm.toFixed(2)}`;
+    document.getElementById('review-total').textContent = `£${total.toFixed(2)}`;
+    document.getElementById('confirm-total').textContent = `£${total.toFixed(2)}`;
+    document.getElementById('confirm-total-2').textContent = `£${total.toFixed(2)}`;
+
+    // Update cover table (illustrative amounts)
+    const limits = {
+      1: [100,50,150,50,50,100],
+      2: [150,80,200,75,100,150],
+      3: [200,120,300,100,150,200],
+      4: [275,160,400,125,200,300],
+      5: [350,200,500,150,250,400],
+      6: [450,250,600,175,300,500]
+    };
+    const ids = ['b-dental','b-optical','b-physio','b-screening','b-mental','b-specialist'];
+    ids.forEach((id, i) => {
+      document.getElementById(id).textContent = `£${limits[level][i]}`;
+    });
+  }
+
+  // Initialise benefit limits for default level 3
+  selectLevel(3, 18.60, 111.60);
+
+
+  function downloadQuote() {
+    alert('In the live journey, this would generate and download a PDF copy of the quote.');
+  }
+</script>
+</body>
+</html>
